@@ -22,7 +22,7 @@ Here is a quick example of how to use the mslt package. For the full R code to r
 
 ### Data
 
-The length data must be in the format of a data frame with the following columns: Description of each columns  are provided below
+The length data must be in the format of a data frame with the following columns: Description of each columns  are provided below.
 
 ```R
 code            time         lon     lat       vessel  Port Stbd   dist     size     perpDist
@@ -55,6 +55,8 @@ Here is a description of each column in the line transect survey data:
 `size`           Number of animals in the detected group (numeric); NA if no group is detected.
 
 `perpDist`  	   Perpendicular distance in kilometers to the detected whale group (numeric).
+
+If spatio-temporal structures are used, include a column named `year` that provides the year to which each row refers.
 
 
 ### Set up configurations and run model
