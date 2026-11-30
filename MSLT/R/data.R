@@ -15,12 +15,19 @@ setData = function(d,panels_ll, conf, digits =6, ratePredCovariates = NULL){
   )
   
   #Different OS sometimes result in slightly different SPDE mesh because of rounding issue##
+  round_coords <- function(x) {
+    if (is.list(x)) {
+      x[] <- lapply(x, round_coords)
+      return(x)
+    }
+    round(x, digits)
+  }
   geom <- sf::st_geometry(panels_utm)
-  for(i in seq_along(geom)) {
-    geom[[i]][[1]] <- round(geom[[i]][[1]], digits)
+  for (i in seq_along(geom)) {
+    geom[[i]] <- round_coords(geom[[i]])
   }
   sf::st_geometry(panels_utm) <- geom
-  ###
+
 
   if(conf$detectionTrunc>0){
     ii = which(d$perpDist>conf$detectionTrunc & d$code==2)
