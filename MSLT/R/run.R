@@ -12,6 +12,11 @@
 fitMSLT = function(data,par,conf,rel.tol=1e-10,map = setMap(conf, par),ridge.correct = FALSE,
                    ridge_early_stop = list(activated = FALSE,max_mgc = 10000,best_mgc_limit=100) ,...){
 
+
+  if(conf$spaceTime_intensity_maternAR1!=0 & conf$applyPodSize==1){
+    stop("Spatio-temporal structure combined with pod size is not implemented yet.")
+  }
+
   #Estimating the model and extract results-------------
   startTime <- Sys.time()
   Term = RTMB:::Term
