@@ -4,16 +4,18 @@
 \alias{setData}
 \title{setData}
 \usage{
-setData(d, predAreaUTM, conf, digits = 6)
+setData(d, panels_ll, conf, digits = 6, ratePredCovariates = NULL)
 }
 \arguments{
 \item{d}{Data provided by user}
 
-\item{predAreaUTM}{prediction area provided by user}
+\item{panels_ll}{prediction area provided by user. A polygon with possible several sub-polygons in standard lat-lon coordinates}
 
 \item{conf}{model configurations list  returned by \code{\link{defConf}}}
 
 \item{digits}{Number of digits in line transect integration points and in prediction area. Sometimes needed because different OS may result in slightly different mesh because of numerical issues with small numbers.}
+
+\item{ratePredCovariates}{Optional function taking the prediction points (a data frame with \code{utmx} and \code{utmy}) and returning a data frame of additional rate covariates, one row per point in the same order. Set \code{conf$covRate} to the names of the rate covariates; omit it or use an empty string for an intercept-only model.}
 }
 \value{
 data list used by TMB
