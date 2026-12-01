@@ -7,7 +7,7 @@
 #' @param spatio_temporal logical, if true the spatio-temporal field is included
 #' @return Plot of spatial and spatio-temporal effect
 #' @export
-plot_spatial = function(fit,year = NULL, sd = FALSE,spatial_stationary = TRUE,spatio_temporal = TRUE){
+plot_spatial = function(fit,year = NULL, sd = FALSE,spatial_stationary = TRUE,spatio_temporal = TRUE, zlim = NULL){
 
   
   if(is.null(year) & spatio_temporal){
@@ -30,7 +30,10 @@ plot_spatial = function(fit,year = NULL, sd = FALSE,spatial_stationary = TRUE,sp
     }
     main = "Spatial standard deviation of MAP estiamte in"
   }else{
-    linPred_year =  fit$pl$beta_z  + fit$pl$x_intensity_S*0 ########TODO: Include covariates##########
+    linPred_year =  fit$pl$beta_z[1]  + fit$pl$x_intensity_S*0 ########TODO: Include covariates##########
+    if(fit$conf$mmpp){
+      linPred_year = linPred_year + rep(log(fit$rl$k_psi),length(linPred_year))
+    }
     if(spatial_stationary){
       linPred_year = linPred_year + fit$pl$x_intensity_S/sqrt(scale[1])*exp(fit$pl$log_sigma_intensity[1]) 
     }
@@ -42,7 +45,9 @@ plot_spatial = function(fit,year = NULL, sd = FALSE,spatial_stationary = TRUE,sp
 
   main = paste0(main, " year ", year)
   
-  zlim = range(linPred_year)
+  if(is.null(zlim)){
+    zlim = range(linPred_year)
+  }
   mesh = attributes(fit$data)$mesh
   levels = round(seq(zlim[1],zlim[2],by = 0.4),1)
   

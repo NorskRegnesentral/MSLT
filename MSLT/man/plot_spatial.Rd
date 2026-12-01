@@ -9,7 +9,8 @@ plot_spatial(
   year = NULL,
   sd = FALSE,
   spatial_stationary = TRUE,
-  spatio_temporal = TRUE
+  spatio_temporal = TRUE,
+  zlim = NULL
 )
 }
 \arguments{

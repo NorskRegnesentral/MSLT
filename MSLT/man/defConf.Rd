@@ -6,7 +6,7 @@
 \usage{
 defConf(
   space_intensity_matern = 1,
-  spaceTime_intensity_maternAR1 = 1,
+  spaceTime_intensity_maternAR1 = 0,
   mmpp = 1,
   detectionTrunc = -1,
   matern_size = 1,
