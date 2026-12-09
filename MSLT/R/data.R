@@ -62,6 +62,9 @@ setData = function(d,panels_ll, conf, digits =6, ratePredCovariates = NULL){
   d$abortRight = rep(0,dim(d)[1])
   d$abortLeft[is.na(d$Port)] =1
   d$abortRight[is.na(d$Stbd)] =1
+  if(is.null(d$nplat)){
+    d$nplat = rep(1, dim(d)[1])
+  }
 
   #Define abundance integration points
   predAreaUTM = sf::st_union(panels_utm)
