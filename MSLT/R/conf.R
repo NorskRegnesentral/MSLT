@@ -123,7 +123,7 @@ setMap = function(conf,par){
   if(conf$g_function==1){
     map$logB = as.factor(NA)
   }
-  if(conf$space_intensity_matern==0 & conf$spaceTime_intensity_matern==0){ #Remove spatial and mmpp effects.
+  if(conf$space_intensity_matern==0 & conf$spaceTime_intensity_matern==0){ #Remove spatial and space-time effects.
     map$x_intensity_S = as.factor(rep(NA,length(par$x_intensity_S)))
     map$x_intensity_ST = as.factor(rep(NA,length(par$x_intensity_ST)))
     map$log_sigma_intensity = as.factor(c(NA,NA))
@@ -139,6 +139,8 @@ setMap = function(conf,par){
     map$log_sigma_intensity = as.factor(c(0,NA))
     map$log_kappa_intensity = as.factor(c(0,NA))
     map$logit_rho_intensity = as.factor(NA)
+  }else{
+    map$log_kappa_intensity = as.factor(c(0,0))
   }
   if(conf$mmpp==0){
     map$log_c_mmpp = as.factor(NA)
