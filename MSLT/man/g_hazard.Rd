@@ -4,7 +4,7 @@
 \alias{g_hazard}
 \title{Hazard detection function}
 \usage{
-g_hazard(y, z, beta, b)
+g_hazard(y, z, beta, b, n_plat = 1)
 }
 \arguments{
 \item{y}{perpendicular distance}

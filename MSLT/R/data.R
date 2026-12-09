@@ -124,6 +124,7 @@ setData = function(d,panels_ll, conf, digits =6, ratePredCovariates = NULL){
   X_g_obs = mgcv::gam(f_det  , data = d[which(d$code==2),],fit =FALSE)$X
   X_g_left = mgcv::gam(f_det , data = d,fit =FALSE,)$X
   X_g_right = X_g_left
+  nplat_obs = d[which(d$code==2),]$nplat
 
   #Set up regression coefficients for rate
   predData$dummy_designmatrix = 1
@@ -189,6 +190,8 @@ setData = function(d,panels_ll, conf, digits =6, ratePredCovariates = NULL){
               nYear = nYear,
               spdeMatrices = spdeMatrices,
               lineIntegralDelta = d$dist,
+              nplat = d$nplat,
+              nplat_obs = nplat_obs,
               code = d$code,
               distObs = d$perpDist[ which(d$code==2)],
               X_g_obs = as.matrix(X_g_obs),

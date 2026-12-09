@@ -4,7 +4,7 @@
 \alias{g_half_normal}
 \title{Half normal detection function}
 \usage{
-g_half_normal(y, z, beta)
+g_half_normal(y, z, beta, n_plat = 1)
 }
 \arguments{
 \item{y}{perpendicular distance}

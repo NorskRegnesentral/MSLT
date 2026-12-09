@@ -4,7 +4,7 @@
 \alias{eshw_hazard}
 \title{Hazard effective half width}
 \usage{
-eshw_hazard(z, beta, b, w)
+eshw_hazard(z, beta, b, w, n_plat = 1)
 }
 \arguments{
 \item{z}{row from (covariate) design matrix}

@@ -84,15 +84,15 @@ mslt = function(par,data){
     # We do NOT include normalizing constant "eshw" (included later)
     if(ridgeCorrectObservations[i]==1){
       if(g_function==1){
-        nll = nll - Term(log(g_half_normal(y_i,z_i,beta_g)));
+        nll = nll - Term(log(g_half_normal(y_i,z_i,beta_g,n_plat = nplat_obs[i])));
       }else if(g_function==2){
-        nll = nll - Term(log(g_hazard(y_i,z_i,beta_g, bHazard)));
+        nll = nll - Term(log(g_hazard(y_i,z_i,beta_g, bHazard,n_plat = nplat_obs[i])));
       }
     }else{
       if(g_function==1){
-        nll = nll - log(g_half_normal(y_i,z_i,beta_g));
+        nll = nll - log(g_half_normal(y_i,z_i,beta_g,n_plat = nplat_obs[i]));
       }else if(g_function==2){
-        nll = nll - log(g_hazard(y_i,z_i,beta_g, bHazard));
+        nll = nll - log(g_hazard(y_i,z_i,beta_g, bHazard,n_plat = nplat_obs[i]));
       } 
     }
   }
@@ -124,17 +124,17 @@ mslt = function(par,data){
     if(code[i]!=0){
       if(g_function==1){
         if(abortLeft[i]==0){
-          esw = eshw_half_normal(tmp_left,beta_g, detectionTrunc);
+          esw = eshw_half_normal(tmp_left,beta_g, detectionTrunc,n_plat = nplat[i]);
         }
         if(abortRight[i]==0){
-          esw = esw +  eshw_half_normal(tmp_right,beta_g, detectionTrunc);
+          esw = esw +  eshw_half_normal(tmp_right,beta_g, detectionTrunc,n_plat = nplat[i]);
         }
       }else if(g_function==2){
         if(abortLeft[i]==0){
-          esw = eshw_hazard(tmp_left,beta_g, bHazard,detectionTrunc);
+          esw = eshw_hazard(tmp_left,beta_g, bHazard,detectionTrunc,n_plat = nplat[i]);
         }
         if(abortRight[i]==0){
-          esw = esw +  eshw_hazard(tmp_right,beta_g, bHazard,detectionTrunc);
+          esw = esw +  eshw_hazard(tmp_right,beta_g, bHazard,detectionTrunc,n_plat = nplat[i]);
         }
       }
     }

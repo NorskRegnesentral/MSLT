@@ -4,7 +4,7 @@
 \alias{eshw_half_normal}
 \title{Half normal effective half width}
 \usage{
-eshw_half_normal(z, beta, w)
+eshw_half_normal(z, beta, w, n_plat = 1)
 }
 \arguments{
 \item{z}{row from (covariate) design matrix}
