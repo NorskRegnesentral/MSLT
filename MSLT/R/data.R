@@ -108,7 +108,7 @@ setData = function(d,panels_ll, conf, digits =6, ratePredCovariates = NULL){
   #Set up regression coefficients for detection 
   d$dummy_designmatrix = 1
   if(conf$covDetection[1] =="" & length(conf$covDetection)==1) {
-    f_det <- dummy_designmatrix ~ 1
+    f_det <- as.formula("dummy_designmatrix ~ 1")
   }else {
     # Check that all requested covariates exist in the data
     missing_covs <- setdiff(conf$covDetection, names(d))
@@ -118,8 +118,15 @@ setData = function(d,panels_ll, conf, digits =6, ratePredCovariates = NULL){
 
     # Build formula: no intercept + covariates
     f_det <- as.formula(
-      paste("lon ~ 1 + ", paste(conf$covDetection, collapse = " + "))
+      paste("dummy_designmatrix ~ 1 + ", paste(conf$covDetection, collapse = " + "))
     )
+
+
+    #Make a design matrix for all combinations of detection covariates for effort half strip widh calculations
+    levels_list <- lapply(conf$covDetection, function(v) {sort(unique(d[[v]]))})
+    names(levels_list) <- conf$covDetection
+    report_df <- expand.grid(levels_list)
+    X_det_report <- model.matrix(delete.response(terms(f_det)), report_df)
   }
   X_g_obs = mgcv::gam(f_det  , data = d[which(d$code==2),],fit =FALSE)$X
   X_g_left = mgcv::gam(f_det , data = d,fit =FALSE,)$X
@@ -199,6 +206,7 @@ setData = function(d,panels_ll, conf, digits =6, ratePredCovariates = NULL){
               X_g_right = as.matrix(X_g_right),
               X_z = X_z,
               X_z_pred = X_z_pred,
+              X_det_report = X_det_report,
               g_function = conf$g_function, #Which detection function to use
               penalize = conf$penalizeMMPP,
               areas = as.numeric(discretized_areas$area),

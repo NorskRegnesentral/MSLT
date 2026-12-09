@@ -303,18 +303,23 @@ mslt = function(par,data){
     }
   }
   
-  #Adreport esw 
-  logEswReport = rep(0,length(beta_g))
-  for(i in 1:length(beta_g)){
-    tmp = rep(0,length(beta_g))
-    tmp[i]=1
-    if(g_function==1){
-      logEswReport[i] = log(eshw_half_normal(tmp,beta_g, detectionTrunc));
-    }else if(g_function ==2){
-      logEswReport[i] =   log(eshw_hazard(tmp,beta_g, bHazard, detectionTrunc));
+
+  n_report <- nrow(X_det_report)
+  logEswReport <- numeric(n_report)
+  for(i in seq_len(n_report)) {
+    x <- X_det_report[i, ]
+    if(g_function == 1) {
+      logEswReport[i] <- log(
+        eshw_half_normal(x, beta_g, detectionTrunc)
+      )
+    } else if(g_function == 2) {
+      logEswReport[i] <- log(
+        eshw_hazard(x, beta_g, bHazard, detectionTrunc)
+      )
     }
   }
-  RTMB::ADREPORT(logEswReport);
+
+  RTMB::ADREPORT(logEswReport)
   
   nll
 }
